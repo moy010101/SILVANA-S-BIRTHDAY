@@ -206,38 +206,56 @@ button:hover {
 <div class="decoration left">🎈 🎀</div>
 <div class="decoration right">🎀 🎈</div>
 
-<script>
+
 
 /* ===== GUARDAR MENSAJES ===== */
 
-function sendMessage() {
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
-    const input = document.getElementById("messageInput");
+import {
+  getFirestore,
+  collection,
+  addDoc
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-    const message = input.value.trim();
+const firebaseConfig = {
+  apiKey: "AIzaSyCWzjPanB8XWnghLQEzQun5PPcz60G94Ag",
+  authDomain: "silvana-6ce8a.firebaseapp.com",
+  projectId: "silvana-6ce8a",
+  storageBucket: "silvana-6ce8a.firebasestorage.app",
+  messagingSenderId: "932341533198",
+  appId: "1:932341533198:web:95601d6445f290c2e5ca5f"
+};
 
-    if (!message) {
-        alert("¡Escribe un mensajito primero! 💜");
-        return;
-    }
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 
-    let messages = JSON.parse(
-        localStorage.getItem("birthdayMessages") || "[]"
-    );
+window.sendMessage = async function() {
+  const input = document.getElementById("messageInput");
+  const message = input.value.trim();
 
-    messages.push(message);
+  if (!message) {
+    alert("¡Escribe un mensajito! 💜");
+    return;
+  }
 
-    localStorage.setItem(
-        "birthdayMessages",
-        JSON.stringify(messages)
-    );
+  try {
+    await addDoc(collection(db, "birthdayMessages"), {
+      message: message,
+      createdAt: new Date()
+    });
 
     input.value = "";
+    alert("¡Mensaje guardado! 💌");
 
-    alert("¡Tu mensaje fue guardado! 💌");
-}
-
+  } catch (error) {
+    console.error(error);
+    alert("Error al guardar el mensaje.");
+  }
+};
 </script>
+
 
 </body>
 </html>
