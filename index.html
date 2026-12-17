@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Silvana</title>
+
+<style>
+/* ===== PERSONALIZACIÓN ===== */
+
+:root {
+    --titulo: #ffffff;
+    --texto: #ffffff;
+    --boton: #a78bca;
+    --fondo: url("fondo.jpg");
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background-image: var(--fondo);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: Georgia, serif;
+    color: var(--texto);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(45, 25, 65, 0.25);
+    z-index: -1;
+}
+
+main {
+    min-height: 100vh;
+    padding: 45px 20px;
+    text-align: center;
+}
+
+h1 {
+    color: var(--titulo);
+    font-family: cursive;
+    font-style: italic;
+    font-size: clamp(40px, 8vw, 75px);
+    text-shadow: 2px 3px 10px #70528c;
+    margin-bottom: 35px;
+}
+
+/* ===== FOTOGRAFÍAS ===== */
+
+.photos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 30px auto;
+}
+
+.photos img {
+    width: 145px;
+    height: 180px;
+    object-fit: cover;
+    border: 6px solid white;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px #0005;
+    transform: rotate(-5deg);
+}
+
+.photos img:nth-child(even) {
+    transform: rotate(5deg);
+}
+
+/* ===== MENSAJES ===== */
+
+.message-box {
+    width: 90%;
+    max-width: 480px;
+    margin: 45px auto;
+    padding: 30px;
+    background: rgba(255,255,255,0.22);
+    backdrop-filter: blur(10px);
+    border: 1px solid #ffffff70;
+    border-radius: 20px;
+}
+
+.message-box h2 {
+    margin-bottom: 20px;
+    font-family: cursive;
+}
+
+textarea {
+    width: 100%;
+    height: 130px;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    resize: vertical;
+    font-size: 15px;
+    font-family: Georgia, serif;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    background: var(--boton);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.04);
+    filter: brightness(1.1);
+}
+
+/* ===== DECORACIONES ===== */
+
+.decoration {
+    position: fixed;
+    top: 35%;
+    font-size: 38px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.left {
+    left: 12px;
+}
+
+.right {
+    right: 12px;
+}
+
+@media(max-width: 600px) {
+    .decoration {
+        font-size: 23px;
+    }
+
+    .photos img {
+        width: 105px;
+        height: 140px;
+    }
+
+    .message-box {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+    <h1>HAPPY BIRTHDAY</h1>
+
+    <div class="photos">
+
+        <!-- CAMBIA LAS IMÁGENES AQUÍ -->
+
+        <img src="dino.jpeg" alt="Foto 1">
+
+        <img src="15.jpeg" alt="Foto 2">
+
+        <img src="chiquilla.jpeg" alt="Foto 3">
+
+    </div>
+
+    <section class="message-box">
+
+        <h2>💌 Deja un mensajito</h2>
+
+        <textarea
+            id="messageInput"
+            maxlength="500"
+            placeholder="Escribe aquí tu mensaje para Silvana...">
+        </textarea>
+
+        <button onclick="sendMessage()">
+            ENVIAR MENSAJE ♡
+        </button>
+
+        <button onclick="location.href='mensajes.html'">
+            VER MENSAJES
+        </button>
+
+    </section>
+
+</main>
+
+<div class="decoration left">🎈 🎀</div>
+<div class="decoration right">🎀 🎈</div>
+
+<script>
+
+/* ===== GUARDAR MENSAJES ===== */
+
+function sendMessage() {
+
+    const input = document.getElementById("messageInput");
+
+    const message = input.value.trim();
+
+    if (!message) {
+        alert("¡Escribe un mensajito primero! 💜");
+        return;
+    }
+
+    let messages = JSON.parse(
+        localStorage.getItem("birthdayMessages") || "[]"
+    );
+
+    messages.push(message);
+
+    localStorage.setItem(
+        "birthdayMessages",
+        JSON.stringify(messages)
+    );
+
+    input.value = "";
+
+    alert("¡Tu mensaje fue guardado! 💌");
+}
+
+</script>
+
+</body>
+</html>

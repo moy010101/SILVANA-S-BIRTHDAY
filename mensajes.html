@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mensajes para Silvana</title>
+
+<style>
+
+/* ===== PERSONALIZACIÓN ===== */
+
+:root {
+    --titulo: #ffffff;
+    --fondo: url("fondo2.jpg");
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background-image: var(--fondo);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: Georgia, serif;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(45, 25, 65, 0.30);
+    z-index: -1;
+}
+
+main {
+    min-height: 100vh;
+    padding: 45px 25px;
+    text-align: center;
+}
+
+/* ===== TITULO ===== */
+
+h1 {
+    color: var(--titulo);
+    font-family: cursive;
+    font-style: italic;
+    font-size: clamp(32px, 7vw, 65px);
+    text-shadow: 2px 3px 10px #70528c;
+    margin-bottom: 40px;
+}
+
+/* ===== CONTENEDOR DE MENSAJES ===== */
+
+.notes-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 30px;
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* ===== POST-ITS ===== */
+
+.note {
+    min-height: 190px;
+    padding: 25px 20px;
+    color: #55465d;
+    font-family: cursive;
+    font-size: 18px;
+    line-height: 1.5;
+    box-shadow: 3px 6px 15px #0004;
+    overflow-wrap: anywhere;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: .3s;
+}
+
+.note:hover {
+    transform: scale(1.04) rotate(0deg);
+}
+
+.note::before {
+    content: "♡";
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+/* ===== BOTON ===== */
+
+button {
+    display: block;
+    width: 220px;
+    margin: 45px auto;
+    padding: 14px;
+    background: #a78bca;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* ===== DECORACIONES ===== */
+
+.decoration {
+    position: fixed;
+    top: 35%;
+    font-size: 38px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.left {
+    left: 12px;
+}
+
+.right {
+    right: 12px;
+}
+
+.empty {
+    color: white;
+    font-family: cursive;
+    font-size: 22px;
+    margin-top: 50px;
+}
+
+@media(max-width: 600px) {
+
+    .decoration {
+        font-size: 22px;
+    }
+
+    .notes-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<main>
+
+    <h1>MENSAJES PARA SILVANA</h1>
+
+    <div id="messagesContainer" class="notes-container"></div>
+
+    <button onclick="location.href='index.html'">
+        VOLVER ♡
+    </button>
+
+</main>
+
+<div class="decoration left">🎈 🎀</div>
+<div class="decoration right">🎀 🎈</div>
+
+<script>
+
+/* ===== COLORES PASTEL ALEATORIOS ===== */
+
+const pastelColors = [
+    "#F3D9E8",
+    "#E4DAFA",
+    "#D9E9F5",
+    "#F9E6CF",
+    "#E0EEDC",
+    "#F6DCE0",
+    "#E9E0F5",
+    "#FFF0C9",
+    "#D9F0EB"
+];
+
+/* ===== MOSTRAR MENSAJES ===== */
+
+function showMessages() {
+
+    const container = document.getElementById("messagesContainer");
+
+    const messages = JSON.parse(
+        localStorage.getItem("birthdayMessages") || "[]"
+    );
+
+    if (messages.length === 0) {
+
+        container.innerHTML = `
+            <p class="empty">
+                Todavía no hay mensajitos... 💌
+            </p>
+        `;
+
+        return;
+    }
+
+    messages.forEach((message, index) => {
+
+        const note = document.createElement("div");
+
+        note.classList.add("note");
+
+        const randomColor = Math.floor(
+            Math.random() * pastelColors.length
+        );
+
+        note.style.backgroundColor = pastelColors[randomColor];
+
+        note.style.transform =
+            `rotate(${index % 2 === 0 ? -3 : 3}deg)`;
+
+        note.textContent = message;
+
+        container.appendChild(note);
+
+    });
+
+}
+
+showMessages();
+
+</script>
+
+</body>
+</html>
