@@ -7,9 +7,6 @@
 <title>Mensajes para Silvana</title>
 
 <style>
-
-/* ===== PERSONALIZACIÓN ===== */
-
 :root {
     --titulo: #ffffff;
     --fondo: url("fondo2.jpg");
@@ -44,8 +41,6 @@ main {
     text-align: center;
 }
 
-/* ===== TITULO ===== */
-
 h1 {
     color: var(--titulo);
     font-family: cursive;
@@ -55,8 +50,6 @@ h1 {
     margin-bottom: 40px;
 }
 
-/* ===== CONTENEDOR DE MENSAJES ===== */
-
 .notes-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -65,8 +58,6 @@ h1 {
     margin: auto;
     padding: 20px;
 }
-
-/* ===== POST-ITS ===== */
 
 .note {
     min-height: 190px;
@@ -95,8 +86,6 @@ h1 {
     margin-bottom: 10px;
 }
 
-/* ===== BOTON ===== */
-
 button {
     display: block;
     width: 220px;
@@ -115,8 +104,6 @@ button:hover {
     transform: scale(1.05);
 }
 
-/* ===== DECORACIONES ===== */
-
 .decoration {
     position: fixed;
     top: 35%;
@@ -125,13 +112,8 @@ button:hover {
     z-index: 2;
 }
 
-.left {
-    left: 12px;
-}
-
-.right {
-    right: 12px;
-}
+.left { left: 12px; }
+.right { right: 12px; }
 
 .empty {
     color: white;
@@ -141,100 +123,108 @@ button:hover {
 }
 
 @media(max-width: 600px) {
-
-    .decoration {
-        font-size: 22px;
-    }
-
-    .notes-container {
-        grid-template-columns: 1fr;
-    }
-
+    .decoration { font-size: 22px; }
+    .notes-container { grid-template-columns: 1fr; }
 }
-
 </style>
 </head>
 
 <body>
-
 <main>
-
     <h1>MENSAJES PARA SILVANA</h1>
-
     <div id="messagesContainer" class="notes-container"></div>
 
     <button onclick="location.href='index.html'">
         VOLVER ♡
     </button>
-
 </main>
 
 <div class="decoration left">🎈 🎀</div>
 <div class="decoration right">🎀 🎈</div>
 
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
-/* ===== COLORES PASTEL ALEATORIOS ===== */
+import {
+    getFirestore,
+    collection,
+    getDocs,
+    query,
+    orderBy
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCWzjPanB8XWnghLQEzQun5PPcz60G94Ag",
+    authDomain: "silvana-6ce8a.firebaseapp.com",
+    projectId: "silvana-6ce8a",
+    storageBucket: "silvana-6ce8a.firebasestorage.app",
+    messagingSenderId: "932341533198",
+    appId: "1:932341533198:web:95601d6445f290c2e5ca5f",
+    measurementId: "G-WYK0R4DPKX"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 
 const pastelColors = [
-    "#F3D9E8",
-    "#E4DAFA",
-    "#D9E9F5",
-    "#F9E6CF",
-    "#E0EEDC",
-    "#F6DCE0",
-    "#E9E0F5",
-    "#FFF0C9",
-    "#D9F0EB"
+    "#F3D9E8", "#E4DAFA", "#D9E9F5",
+    "#F9E6CF", "#E0EEDC", "#F6DCE0",
+    "#E9E0F5", "#FFF0C9", "#D9F0EB"
 ];
 
-/* ===== MOSTRAR MENSAJES ===== */
-
-function showMessages() {
-
+async function showMessages() {
     const container = document.getElementById("messagesContainer");
 
-    const messages = JSON.parse(
-        localStorage.getItem("birthdayMessages") || "[]"
-    );
+    try {
+        const messagesQuery = query(
+            collection(db, "birthdayMessages"),
+            orderBy("createdAt", "desc")
+        );
 
-    if (messages.length === 0) {
+        const snapshot = await getDocs(messagesQuery);
+
+        container.innerHTML = "";
+
+        if (snapshot.empty) {
+            container.innerHTML = `
+                <p class="empty">
+                    Todavía no hay mensajitos... 💌
+                </p>
+            `;
+            return;
+        }
+
+        snapshot.forEach((doc, index) => {
+            const data = doc.data();
+
+            const note = document.createElement("div");
+            note.classList.add("note");
+
+            const randomColor = Math.floor(
+                Math.random() * pastelColors.length
+            );
+
+            note.style.backgroundColor = pastelColors[randomColor];
+            note.style.transform =
+                `rotate(${index % 2 === 0 ? -3 : 3}deg)`;
+
+            note.textContent = data.message || "";
+
+            container.appendChild(note);
+        });
+
+    } catch (error) {
+        console.error("Error al cargar mensajes:", error);
 
         container.innerHTML = `
             <p class="empty">
-                Todavía no hay mensajitos... 💌
+                No se pudieron cargar los mensajes. 💜
             </p>
         `;
-
-        return;
     }
-
-    messages.forEach((message, index) => {
-
-        const note = document.createElement("div");
-
-        note.classList.add("note");
-
-        const randomColor = Math.floor(
-            Math.random() * pastelColors.length
-        );
-
-        note.style.backgroundColor = pastelColors[randomColor];
-
-        note.style.transform =
-            `rotate(${index % 2 === 0 ? -3 : 3}deg)`;
-
-        note.textContent = message;
-
-        container.appendChild(note);
-
-    });
-
 }
 
 showMessages();
-
 </script>
-
 </body>
 </html>
